@@ -47,6 +47,7 @@ public class DiscountCalculator extends javax.swing.JFrame {
         listRiwayat = new javax.swing.JList<>();
         jLabel1 = new javax.swing.JLabel();
         btnClear = new javax.swing.JButton();
+        btnKeluar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -129,6 +130,13 @@ public class DiscountCalculator extends javax.swing.JFrame {
             }
         });
 
+        btnKeluar.setText("Keluar");
+        btnKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKeluarActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -155,7 +163,7 @@ public class DiscountCalculator extends javax.swing.JFrame {
                                     .addComponent(txtHarga)
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addComponent(sldDiskon, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(0, 0, Short.MAX_VALUE))
+                                        .addGap(0, 50, Short.MAX_VALUE))
                                     .addComponent(txtKupon)))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(lblDiskon)
@@ -170,6 +178,8 @@ public class DiscountCalculator extends javax.swing.JFrame {
                         .addComponent(btnHitung)
                         .addGap(18, 18, 18)
                         .addComponent(btnClear)))
+                .addGap(18, 18, 18)
+                .addComponent(btnKeluar)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -195,7 +205,8 @@ public class DiscountCalculator extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnHitung)
-                    .addComponent(btnClear))
+                    .addComponent(btnClear)
+                    .addComponent(btnKeluar))
                 .addGap(18, 18, 18)
                 .addComponent(lblHasil)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -289,6 +300,17 @@ public class DiscountCalculator extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnClearActionPerformed
 
+    private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
+       int confirm = JOptionPane.showConfirmDialog(this, 
+        "Apakah Anda yakin ingin keluar dari aplikasi?", 
+        "Konfirmasi Keluar", 
+        JOptionPane.YES_NO_OPTION);
+    
+    if (confirm == JOptionPane.YES_OPTION) {
+        System.exit(0);
+    }
+    }//GEN-LAST:event_btnKeluarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -327,6 +349,7 @@ public class DiscountCalculator extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnHitung;
+    private javax.swing.JButton btnKeluar;
     private javax.swing.JComboBox<String> cmbDiskon;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel7;
